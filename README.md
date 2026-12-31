@@ -1,6 +1,6 @@
 # sinnhaltig C64 Breakout
 
-Ein echtes Commodore-64-BASIC-V2-Programm (`sinnhaltig-breakout.prg`) wird beim Start in den vc64web-Browser-Emulator geladen. Ein eigener C64-Zeichensatz zeichnet Logo, farbige Blöcke, Schläger und Ball. Die fünf Brick-Reihen sind türkis, blau, rot, orange und gelb; das Logo bleibt anthrazit und blau.
+Ein echtes Commodore-64-BASIC-V2-Programm (`sinnhaltig-breakout.prg`) wird beim Start in den vc64web-Browser-Emulator geladen. 
 
 ## Lokal starten
 
