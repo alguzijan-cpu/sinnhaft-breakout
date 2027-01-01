@@ -2,7 +2,6 @@
 :root {
   color-scheme: light;
   --ink: #303b44;
-  --muted: #74808a;
   --paper: #fff;
   --blue: #387cbd;
   --line: #e0e5e9;
@@ -42,30 +41,8 @@ main,
   height: 88px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   border-bottom: 1px solid var(--line);
-}
-
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: -.8px;
-}
-
-.wordmark small {
-  display: block;
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: .8px;
-}
-
-.wordmark-dot {
-  color: var(--blue);
 }
 
 .header-link {
@@ -94,16 +71,6 @@ main,
   letter-spacing: 1.15px;
 }
 
-.status-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin: 0 7px 1px 0;
-  border-radius: 50%;
-  background: var(--blue);
-  box-shadow: 0 0 0 3px rgba(56, 124, 189, .16);
-}
-
 h1 {
   margin: 0;
   font-size: clamp(42px, 7vw, 72px);
@@ -115,12 +82,8 @@ h1 {
 h1 span {
   background: linear-gradient(
     90deg,
-    #387cbd,
-    #8058c7,
-    #d53291,
-    #ed4548,
-    #e7ae31,
-    #559c51
+    #303b44,
+    #387cbd
   );
   background-clip: text;
   color: transparent;
@@ -138,13 +101,17 @@ h1 span {
 .game-shell {
   position: relative;
   overflow: hidden;
-  padding: 14px;
-  border: 1px solid rgba(255,255,255,.8);
-  border-radius: 13px;
-  background: #fff;
+  padding: 18px;
+  border: 1px solid #53616b;
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.12), transparent 18%),
+    linear-gradient(155deg, #46525b 0%, #202930 28%, #151c21 72%, #39444c 100%);
   box-shadow:
-    0 22px 65px rgba(31, 42, 48, .13),
-    0 3px 8px rgba(31, 42, 48, .06);
+    0 30px 70px rgba(24, 34, 41, .24),
+    0 8px 18px rgba(24, 34, 41, .16),
+    inset 1px 1px 0 rgba(255,255,255,.2),
+    inset -1px -1px 0 rgba(0,0,0,.45);
 }
 
 .game-shell::before {
@@ -153,16 +120,13 @@ h1 span {
   top: 0;
   right: 0;
   left: 0;
-  height: 4px;
+  height: 3px;
+  border-radius: 18px 18px 0 0;
   background: linear-gradient(
     90deg,
     #387cbd,
-    #4ab9d1,
-    #8058c7,
-    #d53291,
-    #ed4548,
-    #e7ae31,
-    #559c51
+    #65a6d9,
+    #387cbd
   );
   content: "";
 }
@@ -174,6 +138,7 @@ h1 span {
   justify-content: space-between;
   align-items: center;
   gap: 20px;
+  color: #e4e9ec;
 }
 
 .game-title {
@@ -191,7 +156,7 @@ h1 span {
 }
 
 .machine-spec {
-  color: #899299;
+  color: #aab4ba;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 9px;
   letter-spacing: .6px;
@@ -199,13 +164,18 @@ h1 span {
 
 .screen-wrap {
   overflow: hidden;
-  border: 1px solid #233348;
-  background: #151d35;
+  border: 1px solid #0b1115;
+  border-radius: 7px;
+  background: #11181d;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.1),
+    0 3px 8px rgba(0,0,0,.32);
 }
 
 .emulator-host {
   width: 100%;
-  background: #15213d;
+  padding: 5px;
+  background: linear-gradient(145deg, #3c4850, #11181d 42%, #253039);
 }
 
 .emulator-launch {
@@ -238,9 +208,13 @@ h1 span {
   gap: 10px;
   min-width: min(330px, 80%);
   padding: 22px 26px;
-  border: 1px solid rgba(103,185,238,.8);
-  background: rgba(48,59,68,.93);
-  box-shadow: 0 8px 35px rgba(0,0,0,.32);
+  border: 1px solid rgba(121,183,229,.75);
+  border-radius: 5px;
+  background: linear-gradient(145deg, rgba(62,76,86,.97), rgba(30,40,47,.97));
+  box-shadow:
+    0 12px 35px rgba(0,0,0,.4),
+    inset 1px 1px 0 rgba(255,255,255,.15),
+    inset -1px -1px 0 rgba(0,0,0,.35);
   transform: translate(-50%, -50%);
 }
 
@@ -267,7 +241,7 @@ h1 span {
 }
 
 .emulator-launch:hover .launch-label {
-  background: rgba(25,36,55,.96);
+  background: linear-gradient(145deg, rgba(70,87,98,.98), rgba(31,42,49,.98));
 }
 
 .emulator-launch:focus-visible {
@@ -302,23 +276,25 @@ h1 span {
   align-items: center;
   gap: 16px;
   padding: 10px 12px 0;
+  color: #cbd3d8;
 }
 
 .control-hint {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #6b777e;
+  color: #c3ccd1;
   font-size: 11px;
 }
 
 .keycap {
   min-width: 20px;
   padding: 3px 5px;
-  border: 1px solid #dfe1dc;
+  border: 1px solid #67757e;
   border-radius: 4px;
-  color: #3a464d;
-  background: #fafaf8;
+  color: #eff3f5;
+  background: linear-gradient(145deg, #47535b, #252e34);
+  box-shadow: 0 2px 3px rgba(0,0,0,.28), inset 1px 1px 0 rgba(255,255,255,.12);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 10px;
   font-weight: 500;
@@ -331,7 +307,7 @@ h1 span {
 }
 
 .online-note {
-  color: #899299;
+  color: #aab4ba;
   font-size: 10px;
   text-align: right;
 }
@@ -342,42 +318,9 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-.below-game {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 24px 4px 57px;
-  color: #6b777e;
-  font-size: 12px;
-}
-
-.below-game p {
-  margin: 0;
-}
-
-.below-game strong {
-  color: var(--ink);
-}
-
-.pixel-spark {
-  margin-right: 6px;
-  color: #d53291;
-  font-size: 15px;
-}
-
-.below-game a {
-  text-align: right;
-}
-
-.below-game a span {
-  color: var(--blue);
-  font-weight: 700;
-}
-
 .site-footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 20px;
   padding: 18px 0 24px;
   border-top: 1px solid var(--line);
@@ -414,8 +357,8 @@ a:focus-visible {
   }
 
   .game-shell {
-    padding: 8px;
-    border-radius: 9px;
+    padding: 10px;
+    border-radius: 12px;
   }
 
   .game-topbar {
@@ -435,6 +378,10 @@ a:focus-visible {
 
   .machine-spec {
     font-size: 8px;
+  }
+
+  .emulator-host {
+    padding: 3px;
   }
 
   .screen-footer {
@@ -470,17 +417,6 @@ a:focus-visible {
 
   .launch-label strong {
     font-size: 12px;
-  }
-
-  .below-game {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 21px 3px 42px;
-    line-height: 1.6;
-  }
-
-  .below-game a {
-    text-align: left;
   }
 
   .site-footer {

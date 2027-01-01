@@ -4,6 +4,7 @@
   const launchButton = document.querySelector("#start-button");
   const status = document.querySelector("#game-message");
   const emulatorBase = "https://vc64web.github.io/";
+  const emulatorOrigin = new URL(emulatorBase).origin;
   const c64RomBase = "https://raw.githubusercontent.com/Pascual-Candel-Palazon/Pascuals-BASIC/main/bin/";
 
   function loadScript(source) {
@@ -33,6 +34,21 @@
       if (!programResponse.ok) throw new Error(`PRG konnte nicht geladen werden (${programResponse.status})`);
       const program = new Uint8Array(await programResponse.arrayBuffer());
       const player = window.vc64web_player;
+      let audioUnlockAttempted = false;
+      const renderAudioState = player.render_current_audio_state.bind(player);
+      player.render_current_audio_state = (state) => {
+        renderAudioState(state);
+        if (state === "suspended" && !audioUnlockAttempted) {
+          const frame = document.querySelector("#vc64web");
+          if (frame instanceof HTMLIFrameElement && frame.contentWindow !== null) {
+            audioUnlockAttempted = true;
+            frame.contentWindow.postMessage(
+              { cmd: "script", script: "unlock_WebAudio();" },
+              emulatorOrigin,
+            );
+          }
+        }
+      };
       player.vc64web_url = emulatorBase;
       player.samesite_file = {
         name: "sinnhaltig-breakout.prg",
@@ -43,7 +59,7 @@
       };
 
       const config = {
-        touch: true,
+        touch: false,
         openROMS: "pascual",
         navbar: false,
         wide: true,
@@ -51,6 +67,10 @@
         port2: true,
       };
       player.load(launchButton, encodeURIComponent(JSON.stringify(config)));
+      const emulatorFrame = document.querySelector("#vc64web");
+      if (emulatorFrame instanceof HTMLIFrameElement) {
+        emulatorFrame.allow = "autoplay";
+      }
       status.textContent = "ECHTES C64-PRG · WIRD IM EMULATOR GESTARTET";
     } catch (error) {
       console.error("C64-Emulator konnte nicht gestartet werden.", error);

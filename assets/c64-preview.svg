@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="C64-Breakout: SINNHALTIG! in fuenf schattierten Ziegelreihen">
+  <defs>
+    <pattern id="cyan-pixel" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="2" fill="#e58a38"/>
+      <rect y="2" width="16" height="12" fill="#67d5ca"/>
+      <rect y="14" width="16" height="2" fill="#303b44"/>
+    </pattern>
+    <pattern id="blue-pixel" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="2" fill="#e58a38"/>
+      <rect y="2" width="16" height="12" fill="#397fcb"/>
+      <rect y="14" width="16" height="2" fill="#303b44"/>
+    </pattern>
+    <pattern id="red-pixel" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="2" fill="#e58a38"/>
+      <rect y="2" width="16" height="12" fill="#d94b55"/>
+      <rect y="14" width="16" height="2" fill="#303b44"/>
+    </pattern>
+    <pattern id="orange-pixel" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="2" fill="#e58a38"/>
+      <rect y="2" width="16" height="12" fill="#e58a38"/>
+      <rect y="14" width="16" height="2" fill="#303b44"/>
+    </pattern>
+    <pattern id="yellow-pixel" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="2" fill="#e58a38"/>
+      <rect y="2" width="16" height="12" fill="#e3c74e"/>
+      <rect y="14" width="16" height="2" fill="#303b44"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="#fff"/>
+
+  <g font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">
+    <text x="320" y="14" textLength="64" lengthAdjust="spacingAndGlyphs" fill="#303b44">s<tspan fill="#397fcb">i</tspan>nn</text>
+    <text x="312" y="30" textLength="112" lengthAdjust="spacingAndGlyphs" fill="#303b44">h<tspan fill="#397fcb">a</tspan>lt<tspan fill="#397fcb">i</tspan>g<tspan fill="#397fcb">!</tspan></text>
+  </g>
+
+  <text x="88" y="46" textLength="464" lengthAdjust="spacingAndGlyphs" fill="#303b44" font-family="monospace" font-size="12">PUNKTE:0000    LEBEN:03 LV:01</text>
+  <text x="208" y="62" textLength="208" lengthAdjust="spacingAndGlyphs" fill="#397fcb" font-family="monospace" font-size="12">FIRE TO START</text>
+
+  <path d="M16 64h16v16H16zM32 64h16v16H32zM48 64h16v16H48zM80 64h16v16H80zM112 64h16v16H112zM160 64h16v16H160zM192 64h16v16H192zM240 64h16v16H240zM272 64h16v16H272zM304 64h16v16H304zM352 64h16v16H352zM400 64h16v16H400zM448 64h16v16H448zM464 64h16v16H464zM480 64h16v16H480zM512 64h16v16H512zM544 64h16v16H544zM560 64h16v16H560zM576 64h16v16H576zM608 64h16v16H608z" fill="url(#cyan-pixel)"/>
+  <path d="M16 80h16v16H16zM80 80h16v16H80zM112 80h16v16H112zM128 80h16v16H128zM160 80h16v16H160zM192 80h16v16H192zM208 80h16v16H208zM240 80h16v16H240zM272 80h16v16H272zM304 80h16v16H304zM336 80h16v16H336zM368 80h16v16H368zM400 80h16v16H400zM464 80h16v16H464zM512 80h16v16H512zM544 80h16v16H544zM608 80h16v16H608z" fill="url(#blue-pixel)"/>
+  <path d="M16 96h16v16H16zM32 96h16v16H32zM48 96h16v16H48zM80 96h16v16H80zM112 96h16v16H112zM144 96h16v16H144zM160 96h16v16H160zM192 96h16v16H192zM224 96h16v16H224zM240 96h16v16H240zM272 96h16v16H272zM288 96h16v16H288zM304 96h16v16H304zM336 96h16v16H336zM352 96h16v16H352zM368 96h16v16H368zM400 96h16v16H400zM464 96h16v16H464zM512 96h16v16H512zM544 96h16v16H544zM576 96h16v16H576zM608 96h16v16H608z" fill="url(#red-pixel)"/>
+  <path d="M48 112h16v16H48zM80 112h16v16H80zM112 112h16v16H112zM160 112h16v16H160zM192 112h16v16H192zM240 112h16v16H240zM272 112h16v16H272zM304 112h16v16H304zM336 112h16v16H336zM368 112h16v16H368zM400 112h16v16H400zM464 112h16v16H464zM512 112h16v16H512zM544 112h16v16H544zM576 112h16v16H576z" fill="url(#orange-pixel)"/>
+  <path d="M16 128h16v16H16zM32 128h16v16H32zM48 128h16v16H48zM80 128h16v16H80zM112 128h16v16H112zM160 128h16v16H160zM192 128h16v16H192zM240 128h16v16H240zM272 128h16v16H272zM304 128h16v16H304zM336 128h16v16H336zM368 128h16v16H368zM400 128h16v16H400zM416 128h16v16H416zM464 128h16v16H464zM512 128h16v16H512zM544 128h16v16H544zM560 128h16v16H560zM576 128h16v16H576zM608 128h16v16H608z" fill="url(#yellow-pixel)"/>
+
+  <circle cx="296" cy="326" r="7" fill="#397fcb"/>
+  <rect x="280" y="352" width="96" height="12" rx="3" fill="#303b44"/>
+  <rect x="288" y="352" width="80" height="8" rx="2" fill="#67d5ca"/>
+  <rect x="296" y="352" width="64" height="2" rx="1" fill="#e58a38"/>
+  <text x="48" y="384" textLength="544" lengthAdjust="spacingAndGlyphs" fill="#303b44" font-family="monospace" font-size="12">GUTE WERBUNG. JETZT MIT JOYSTICK.</text>
+</svg>

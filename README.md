@@ -1,20 +1,18 @@
-# sinnhaltig C64 Breakout
+# sinnhaltig! C64 Breakout
 
-Ein echtes Commodore-64-BASIC-V2-Programm (`sinnhaltig-breakout.prg`) wird beim Start in den vc64web-Browser-Emulator geladen. 
+Ein echtes C64-Spiel als PRG: Spielschleife, Kollisionen, SID-Sound und Steuerung sind 6502-Assembler in `game.asm`. BASIC wird nur zum Starten mit `SYS 2061` verwendet. Der VIC-II zeichnet Ball und Schläger als Sprites; Wortmarke und schattierte Farbziegel kommen aus einem eigenen Zeichensatz.
 
 ## Lokal starten
 
-1. `python tools\build_prg.py`
-2. `python -m http.server 8000`
-3. `http://localhost:8000` im Browser öffnen und **In den Emulator laden** wählen.
+1. [64tass](https://sourceforge.net/projects/tass64/) installieren. Der Builder sucht in `PATH`, ueber `TASS64` und unter `%LOCALAPPDATA%\Programs\64tass`.
+2. `python tools\build_prg.py`
+3. `python -m http.server 8000`
+4. `http://localhost:8000` im Browser öffnen und **In den Emulator laden** wählen.
 
-Der Emulator wird beim Start von `vc64web.github.io` geladen und verwendet dessen C64-kompatible Pascual-Open-ROMs. Im Spiel steuern die C64-Joystick-Tasten links/rechts den Schläger; Feuer (Leertaste) startet nach Game Over neu.
+Der Browser lädt vc64web und ein C64-kompatibles ROM. Mit den Pfeiltasten den Schläger steuern; **Leertaste** startet das Spiel, das nächste Level oder nach dem Ende neu. Es gibt fünf Levels: Jedes neue Level ergänzt einen kollisionsgeprüften 2-Pixel-Substep pro PAL-Frame, Punkte und Leben bleiben erhalten. Treffer und Levelabschlüsse spielen SID-Soundeffekte.
+
+`game-inline-asm.bas` ist die vorherige BASIC/Inline-Assembler-Fassung und bleibt als Lernreferenz erhalten; sie wird nicht in das aktuelle PRG gebaut.
 
 ## Emulator-Lizenz
 
 Die Seite lädt den vc64web-Player von [vc64web.github.io](https://vc64web.github.io/) und nutzt das Projekt [vc64web/virtualc64web](https://github.com/vc64web/virtualc64web), lizenziert unter GPL-3.0. Der Emulator-Link `c64emulator.111mb.de` wurde nicht eingebaut: dessen Betreiber beschränkt die JavaScript-Emulator-Lizenz auf nicht-kommerzielle Nutzung.
-
-## PRG bauen
-
-`game.bas` ist die lesbare BASIC-V2-Quelle. Das kleine Python-Skript tokenisiert die BASIC-Schlüsselwörter und schreibt ein C64-PRG ohne zusätzliche Pakete.
-"# sinnhaft-breakout" 
