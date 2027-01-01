@@ -35,7 +35,12 @@
           <div class="screen-footer"><span id="game-message" aria-live="polite">ECHTES C64-PRG · IM BROWSER-EMULATOR</span><span>PAL · VIC-II · 64 KB</span></div>
         </div>
         <div class="game-controls">
-          <div class="control-hint"><span class="keycap">←</span><span class="keycap">→</span> steuern <span class="hint-separator">·</span> <span class="keycap">SPACE</span> Feuer / Neustart <span class="touch-hint">· Touch: Steuerkreuz und Feuer im Emulator</span></div>
+          <div class="control-hint"><span class="keycap">←</span><span class="keycap">→</span> steuern <span class="hint-separator">·</span> <span class="keycap">SPACE</span> Feuer / Neustart <span class="touch-hint">· Touch: Buttons unten</span></div>
+          <div id="touch-controls" class="touch-controls" hidden aria-label="Touch-Steuerung">
+            <button class="touch-control" type="button" data-press="PULL_LEFT" data-release="RELEASE_X" aria-label="Nach links lenken">←</button>
+            <button class="touch-control" type="button" data-press="PULL_RIGHT" data-release="RELEASE_X" aria-label="Nach rechts lenken">→</button>
+            <button class="touch-control touch-fire" type="button" data-press="PRESS_FIRE" data-release="RELEASE_FIRE" aria-label="Feuer">FEUER</button>
+          </div>
           <span class="online-note">Der Emulator wird beim Start von vc64web geladen.</span>
         </div>
       </section>

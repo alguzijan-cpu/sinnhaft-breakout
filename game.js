@@ -3,6 +3,7 @@
 
   const launchButton = document.querySelector("#start-button");
   const status = document.querySelector("#game-message");
+  const touchControls = document.querySelector("#touch-controls");
   const emulatorBase = "https://vc64web.github.io/";
   const emulatorOrigin = new URL(emulatorBase).origin;
   const c64RomBase = "https://raw.githubusercontent.com/Pascual-Candel-Palazon/Pascuals-BASIC/main/bin/";
@@ -20,6 +21,40 @@
   async function loadEmulator() {
     if (!window.jQuery) await loadScript(`${emulatorBase}js/jquery-3.7.1.min.js`);
     if (!window.vc64web_player) await loadScript(`${emulatorBase}js/vc64web_player.js`);
+  }
+
+  function sendJoystickCommand(command) {
+    const frame = document.querySelector("#vc64web");
+    if (frame instanceof HTMLIFrameElement && frame.contentWindow !== null) {
+      frame.contentWindow.postMessage(
+        { cmd: "script", script: `emit_joystick_cmd("2${command}");` },
+        emulatorOrigin,
+      );
+    }
+  }
+
+  if (touchControls instanceof HTMLElement) {
+    for (const control of touchControls.querySelectorAll("button[data-press][data-release]")) {
+      let pressed = false;
+      const release = () => {
+        if (!pressed) return;
+        pressed = false;
+        control.setAttribute("aria-pressed", "false");
+        sendJoystickCommand(control.dataset.release);
+      };
+
+      control.addEventListener("pointerdown", (event) => {
+        if (pressed) return;
+        event.preventDefault();
+        pressed = true;
+        control.setPointerCapture(event.pointerId);
+        control.setAttribute("aria-pressed", "true");
+        sendJoystickCommand(control.dataset.press);
+      });
+      control.addEventListener("pointerup", release);
+      control.addEventListener("pointercancel", release);
+      control.addEventListener("lostpointercapture", release);
+    }
   }
 
   async function launch() {
@@ -69,6 +104,7 @@
       player.load(launchButton, encodeURIComponent(JSON.stringify(config)));
       const emulatorFrame = document.querySelector("#vc64web");
       if (emulatorFrame instanceof HTMLIFrameElement) {
+        if (touchControls instanceof HTMLElement) touchControls.hidden = false;
         emulatorFrame.allow = "autoplay";
         emulatorFrame.tabIndex = 0;
         emulatorFrame.addEventListener("load", () => {

@@ -287,6 +287,40 @@ h1 span {
   font-size: 11px;
 }
 
+.touch-controls {
+  display: none;
+}
+
+.touch-control {
+  min-width: 48px;
+  min-height: 46px;
+  border: 1px solid #71828c;
+  border-radius: 8px;
+  color: #eef4f7;
+  background: #303b44;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-control[aria-pressed="true"] {
+  border-color: #9ce7f3;
+  background: #176f85;
+}
+
+.touch-fire {
+  min-width: 78px;
+  margin-left: auto;
+  border-color: #da8958;
+  color: #fff1e5;
+  background: #7e452d;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
 .keycap {
   min-width: 20px;
   padding: 3px 5px;
@@ -326,6 +360,20 @@ a:focus-visible {
   border-top: 1px solid var(--line);
   color: #8b9498;
   font-size: 10px;
+}
+
+@media (pointer: coarse) {
+  .game-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .touch-controls:not([hidden]) {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    margin-top: 4px;
+  }
 }
 
 @media (max-width: 600px) {
