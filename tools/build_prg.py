@@ -59,7 +59,10 @@ def main() -> None:
     project_dir = Path(__file__).resolve().parent.parent
     source_path = project_dir / "game.asm"
     output_path = project_dir / "SINNHALTIG.PRG"
+    legacy_output_path = project_dir / "sinnhaltig-breakout.prg"
     build_prg(source_path, output_path, find_assembler())
+    # Keep the previous URL available while browsers may still cache the old game.js.
+    shutil.copyfile(output_path, legacy_output_path)
 
 
 if __name__ == "__main__":
