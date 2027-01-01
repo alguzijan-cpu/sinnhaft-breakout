@@ -59,7 +59,7 @@
       };
 
       const config = {
-        touch: false,
+        touch: true,
         openROMS: "pascual",
         navbar: false,
         wide: true,
