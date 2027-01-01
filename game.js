@@ -70,6 +70,11 @@
       const emulatorFrame = document.querySelector("#vc64web");
       if (emulatorFrame instanceof HTMLIFrameElement) {
         emulatorFrame.allow = "autoplay";
+        emulatorFrame.tabIndex = 0;
+        emulatorFrame.addEventListener("load", () => {
+          emulatorFrame.focus({ preventScroll: true });
+        }, { once: true });
+        emulatorFrame.focus({ preventScroll: true });
       }
       status.textContent = "ECHTES C64-PRG · WIRD IM EMULATOR GESTARTET";
     } catch (error) {
