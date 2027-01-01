@@ -73,6 +73,7 @@ NewGame:
     lda #0
     sta BallDX
     sta MotionToggle
+    sta AngleRate
     lda #$ff
     sta BallDY
     lda #94
@@ -505,19 +506,24 @@ PaddleYPosition:
 
 StepBall:
 ; Ballkoordinaten nutzen 1/4 Zeichenzelle (=2 Pixel) pro Schritt.
-; Schlaege auf die Schlaegerkante wechseln zwischen X- und Y-Schritten.
+; AngleRate gibt die X-Schritte pro 8 Bewegungsschritte an.
     lda BallX
     sta NextX
     lda BallY
     sta NextY
     lda BallDX
     beq MoveBallY
-    lda BallDY
-    beq MoveBallX
     lda MotionToggle
-    eor #1
+    clc
+    adc AngleRate
+    cmp #8
+    bcc StoreMotionPhase
+    sec
+    sbc #8
     sta MotionToggle
-    beq MoveBallX
+    jmp MoveBallX
+StoreMotionPhase:
+    sta MotionToggle
 MoveBallY:
     lda BallY
     clc
@@ -602,17 +608,46 @@ CheckPaddle:
 PaddleHit:
     lda TempValue
     cmp TempValue2
-    beq PaddleBounce
+    beq PaddleAngleCenter
     bcc PaddleAngleLeft
     lda #1
     sta BallDX
-    jmp PaddleBounce
+    jmp PaddleSetAngle
 PaddleAngleLeft:
     lda #$ff
     sta BallDX
+PaddleSetAngle:
+    lda TempValue
+    sec
+    sbc TempValue2
+    bcs PaddleOffsetReady
+    eor #$ff
+    clc
+    adc #1
+PaddleOffsetReady:
+    cmp #2
+    bcc PaddleAngleShallow
+    beq PaddleAngleMedium
+    lda #6
+    sta AngleRate
+    jmp PaddleBounce
+PaddleAngleShallow:
+    lda #2
+    sta AngleRate
+    jmp PaddleBounce
+PaddleAngleMedium:
+    lda #4
+    sta AngleRate
+    jmp PaddleBounce
+PaddleAngleCenter:
+    lda #0
+    sta BallDX
+    sta AngleRate
 PaddleBounce:
     lda #$ff
     sta BallDY
+    lda #0
+    sta MotionToggle
     jsr SoundPaddle
 
 CheckHorizontalBrick:
@@ -758,6 +793,7 @@ LoseLife:
     lda #0
     sta BallDX
     sta MotionToggle
+    sta AngleRate
     lda #$ff
     sta BallDY
     lda #1
@@ -790,6 +826,7 @@ LevelComplete:
     lda #0
     sta BallDX
     sta MotionToggle
+    sta AngleRate
     lda #$ff
     sta BallDY
     jsr DrawHUD
@@ -1023,6 +1060,7 @@ TempValue:       .byte 0
 TempValue2:      .byte 0
 SpriteXHigh:     .byte 0
 MotionToggle:    .byte 0
+AngleRate:       .byte 0
 BricksLow:       .byte 94
 BricksHigh:      .byte 0
 LevelNumber:     .byte 1
