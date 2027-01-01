@@ -9,6 +9,9 @@ Ein echtes C64-Spiel als PRG: Spielschleife, Kollisionen, SID-Sound und Steuerun
 3. `python -m http.server 8000`
 4. `http://localhost:8000` im Browser öffnen und **In den Emulator laden** wählen.
 
+Der Build erzeugt `SINNHALTIG.PRG`. Für einen C64 mit Laufwerk 8 die Datei z. B. per SD2IEC laden:
+`LOAD"SINNHALTIG",8,1` und anschließend `RUN`.
+
 Der Browser lädt vc64web und ein C64-kompatibles ROM. Mit den Pfeiltasten den Schläger steuern; **Leertaste** startet das Spiel, das nächste Level oder nach dem Ende neu. Es gibt fünf Levels: Jedes neue Level ergänzt einen kollisionsgeprüften 2-Pixel-Substep pro PAL-Frame, Punkte und Leben bleiben erhalten. Treffer und Levelabschlüsse spielen SID-Soundeffekte.
 
 `game-inline-asm.bas` ist die vorherige BASIC/Inline-Assembler-Fassung und bleibt als Lernreferenz erhalten; sie wird nicht in das aktuelle PRG gebaut.

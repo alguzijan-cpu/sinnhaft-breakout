@@ -58,7 +58,7 @@ def build_prg(source_path: Path, output_path: Path, assembler: Path) -> None:
 def main() -> None:
     project_dir = Path(__file__).resolve().parent.parent
     source_path = project_dir / "game.asm"
-    output_path = project_dir / "sinnhaltig-breakout.prg"
+    output_path = project_dir / "SINNHALTIG.PRG"
     build_prg(source_path, output_path, find_assembler())
 
 

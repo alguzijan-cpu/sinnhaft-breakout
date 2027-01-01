@@ -63,7 +63,7 @@
 
     try {
       const [programResponse] = await Promise.all([
-        fetch("./sinnhaltig-breakout.prg", { cache: "no-store" }),
+        fetch("./SINNHALTIG.PRG", { cache: "no-store" }),
         loadEmulator(),
       ]);
       if (!programResponse.ok) throw new Error(`PRG konnte nicht geladen werden (${programResponse.status})`);
@@ -86,7 +86,7 @@
       };
       player.vc64web_url = emulatorBase;
       player.samesite_file = {
-        name: "sinnhaltig-breakout.prg",
+        name: "SINNHALTIG.PRG",
         bin: program,
         basic_rom_url: `${c64RomBase}basic_c64.bin`,
         kernal_rom_url: `${c64RomBase}kernal_c64.bin`,
